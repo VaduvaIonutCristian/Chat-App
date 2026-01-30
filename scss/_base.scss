@@ -1,0 +1,42 @@
+@use 'variables' as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-stack;
+    background-color: $bg-color;
+    color: $text-dark;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: filter 0.3s;
+
+    &.dark-mode {
+        filter: invert(0.97) hue-rotate(180deg);
+        img {
+        filter: invert(1) hue-rotate(180deg);
+        }
+    }
+}
+
+ul { list-style: none; }
+
+button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: $text-light;
+    transition: 0.2s;
+    &:hover { color: $primary-color; }
+}
+
+input {
+    border: 1px solid #ddd;
+    outline: none;
+    &:focus { border-color: $primary-color; }
+}

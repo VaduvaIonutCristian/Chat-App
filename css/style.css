@@ -1,0 +1,315 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fb;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: filter 0.3s;
+}
+body.dark-mode {
+  filter: invert(0.97) hue-rotate(180deg);
+}
+body.dark-mode img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #666;
+  transition: 0.2s;
+}
+button:hover {
+  color: #395ff9;
+}
+
+input {
+  border: 1px solid #ddd;
+  outline: none;
+}
+input:focus {
+  border-color: #395ff9;
+}
+
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e6e6e6;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 24px;
+}
+.header .logo-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #395ff9;
+}
+.header .logo-info .app-title {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+main {
+  flex: 1;
+  height: calc(100vh - 60px);
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr 250px;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.app[data-current-user=""] .chat-header,
+.app[data-current-user=""] .messages-container,
+.app[data-current-user=""] .message-input-area,
+.app[data-current-user=""] .user-details > * {
+  display: none !important;
+}
+.app[data-current-user=""] .chat-empty-state {
+  display: flex;
+}
+
+.user-list-container {
+  border-right: 1px solid #e6e6e6;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+.user-list-container h2 {
+  padding: 16px;
+  font-size: 1.2rem;
+}
+.user-list-container .search-user {
+  padding: 0 16px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 8px;
+}
+.user-list-container .search-user input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+}
+.user-list-container .user-list {
+  flex: 1;
+  overflow-y: auto;
+}
+.user-list-container .user-list::-webkit-scrollbar {
+  width: 6px;
+}
+.user-list-container .user-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.user-item:hover, .user-item.active {
+  background-color: rgb(234.0714285714, 238.2571428571, 246.6285714286);
+}
+.user-item .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+.user-item .user-item-info {
+  flex: 1;
+  overflow: hidden;
+}
+.user-item .user-item-info .user-username {
+  font-weight: 400;
+  font-size: 0.95rem;
+  display: block;
+}
+.user-item .user-item-info .user-name {
+  font-size: 0.8rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  background-color: #f6f7fd;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.chat-empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #f5f7fb;
+  border-bottom: 1px solid #e6e6e6;
+  height: 60px;
+  flex-shrink: 0;
+}
+.chat-header .chat-contact-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-header .chat-contact-info .avatar-small {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.messages-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.messages-container::-webkit-scrollbar {
+  width: 6px;
+}
+.messages-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  word-wrap: break-word;
+}
+.message .timestamp {
+  display: block;
+  font-size: 0.65rem;
+  margin-top: 4px;
+  opacity: 0.7;
+  text-align: right;
+}
+.message.received {
+  align-self: flex-start;
+  background-color: #7898d9;
+  border-top-left-radius: 0;
+}
+.message.sent {
+  align-self: flex-end;
+  background-color: #a2ea6b;
+  border-top-right-radius: 0;
+}
+
+.message-input-area {
+  background-color: #f5f7fb;
+  padding: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.message-input-area input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 20px;
+}
+.message-input-area .send-btn {
+  font-size: 1.2rem;
+  color: #395ff9;
+}
+
+.user-details {
+  border-left: 1px solid #e6e6e6;
+  background-color: #ffffff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.user-details .profile-highlight {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.user-details .profile-highlight .avatar-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+.user-details .settings-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.user-details .settings-section .details-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.user-details .settings-section .clear-chat {
+  background-color: #eef2ff;
+  color: #313cd1;
+}
+.user-details .settings-section .clear-chat:hover {
+  background-color: #e0e7ff;
+}
+.user-details .settings-section .delete-user {
+  background-color: #ffebee;
+  color: #ff0000;
+}
+.user-details .settings-section .delete-user:hover {
+  background-color: rgb(247, 214, 214);
+}
+
+/*# sourceMappingURL=style.css.map */

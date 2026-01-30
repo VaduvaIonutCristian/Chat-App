@@ -1,0 +1,28 @@
+@use 'variables' as *;
+
+header {
+    background-color: $white;
+    border-bottom: 1px solid $border-color;
+    height: $header-height;
+    flex-shrink: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 24px;
+
+    .logo-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $primary-color;
+
+        .app-title {
+            font-size: 1.2rem;
+            color: $text-dark;
+        }
+    }
+}

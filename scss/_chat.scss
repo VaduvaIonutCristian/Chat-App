@@ -1,0 +1,107 @@
+@use 'variables' as *;
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    background-color: $chat-bg;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.chat-empty-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: $text-muted;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: $bg-color;
+    border-bottom: 1px solid $border-color;
+    height: $header-height;
+    flex-shrink: 0;
+
+    .chat-contact-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    
+        .avatar-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+    }
+}
+
+.messages-container {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    min-height: 0;
+
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-thumb { 
+        background-color: rgba(0,0,0,0.2); 
+        border-radius: 10px; 
+    }
+}
+
+.message {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+
+    .timestamp {
+        display: block;
+        font-size: 0.65rem;
+        margin-top: 4px;
+        opacity: 0.7;
+        text-align: right;
+    }
+
+    &.received {
+        align-self: flex-start;
+        background-color: $msg-received;
+        border-top-left-radius: 0;
+    }
+
+    &.sent {
+        align-self: flex-end;
+        background-color: $msg-sent;
+        border-top-right-radius: 0;
+    }
+}
+
+.message-input-area {
+    background-color: $bg-color;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+    input {
+        flex: 1;
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .send-btn {
+        font-size: 1.2rem;
+        color: $primary-color;
+    }
+}
